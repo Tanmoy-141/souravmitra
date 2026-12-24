@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
-    "@vercel/blob": "^2.9.0",
+    "@vercel/blob": "^3.0.0",
     "drizzle-orm": "^0.45.4",
     "grapesjs": "^0.23.9",
     "isomorphic-dompurify": "4.10.0",

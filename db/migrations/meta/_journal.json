@@ -50,6 +50,13 @@
       "when": 1794497285136,
       "tag": "0006_classy_human_fly",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798389125902,
+      "tag": "0007_secret_liz_osborn",
+      "breakpoints": true
     }
   ]
 }

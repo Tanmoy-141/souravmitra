@@ -153,6 +153,17 @@ export const rateLimits = pgTable(
 /*  Content: pages, global site settings (header/footer/theme)               */
 /* -------------------------------------------------------------------------- */
 
+export interface PageDraft {
+  schemaVersion: 1;
+  gjsData?: unknown;
+  htmlCache?: string | null;
+  cssCache?: string | null;
+  title?: string;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  updatedAt: string;
+}
+
 export const pages = pgTable(
   "pages",
   {
@@ -170,6 +181,9 @@ export const pages = pgTable(
     // Rendered output, regenerated on publish, served to visitors.
     htmlCache: text("html_cache"),
     cssCache: text("css_cache"),
+
+    // Staged unpublished changes (content, title, SEO). Null means no pending draft.
+    draft: jsonb("draft").$type<PageDraft>(),
 
     // Soft delete: kept out of listings/public routes but restorable.
     deletedAt: timestamp("deleted_at", { withTimezone: true }),

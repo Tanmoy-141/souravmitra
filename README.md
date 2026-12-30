@@ -1,6 +1,6 @@
 # Sourav Mitra — Artist Portfolio & Custom CMS
 
-![Next.js](https://img.shields.io/badge/Next.js-16.4.5-black?style=flat&logo=next.js)
+![Next.js](https://img.shields.io/badge/Next.js-16.5.3-black?style=flat&logo=next.js)
 ![React](https://img.shields.io/badge/React-19.3.1-61DAFB?style=flat&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat&logo=typescript)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat&logo=tailwindcss)
@@ -16,25 +16,26 @@ A high-performance artist portfolio, digital gallery, and in-house content manag
 
 ### 🎨 1. Bespoke Visual Portfolio
 - **Curated Galleries**: Specialized showcases for **Book Covers**, **Illustration**, and **Fine Art**.
-- **Dynamic Hero View**: Immersive full-viewport artwork framing with subtle parallax depth, responsive portrait/landscape alignment, and customizable call-to-actions.
-- **Featured Projects Carousel**: Fluid 3-card and multi-card interactive carousels with smooth dragging and responsive mobile-to-desktop touch physics.
-- **Project Detail Pages**: Dynamic routing for artwork collections featuring high-res imagery, medium details, publication history, and interactive blocks.
-- **Visitor Interactions**: Atomic like/unlike toggling, view counters with anti-spam cooldown protection, artwork sharing, and interactive comment sections backed by signed cryptographic visitor cookies.
+- **Dynamic Hero View**: Full-viewport artwork framing with parallax depth, responsive portrait/landscape alignment, and customizable call-to-actions.
+- **Featured Projects Carousel**: Interactive multi-card carousels with smooth touch/drag physics across mobile and desktop.
+- **Case-Study Project Pages**: Vertical showcase layout for individual projects featuring high-resolution artwork, metadata (medium, publisher, dimensions, year), custom modules, and interactive controls.
+- **Visitor Interactions**: Atomic like/unlike toggling, cooldown-protected view counters, artwork sharing (with icon-based social links), and comment sections backed by signed visitor cookies.
 
-### 🛠️ 2. In-House Headless CMS & Visual Page Builder
-- **GrapesJS Visual Canvas**: Integrated drag-and-drop page builder allowing the artist to construct rich layouts, typography, and styling visually.
-- **Dynamic Block Portals**: Custom React component injectors (`CmsDynamicBlockPortal`) allowing dynamic features (carousels, testimonials, client tickers, contact forms, counters) to be embedded directly into custom static blocks.
-- **Draft & Live Page Lifecycle**: Visual live preview banner (`/admin/preview/[id]`) with side-by-side verification before publishing.
-- **Navigation & Brand Customizer**: Dynamic header management with atomic batch updates (`db.batch`), custom links, link ordering, visibility toggles, Google Fonts live injection, brand name typography customization, and responsive mobile nav controls.
-- **Media Library**: Integrated asset manager connected to Vercel Blob with image previews, asset tagging, and instant upload/delete capabilities.
-- **Inquiries Inbox**: Form inquiry tracking dashboard with read/unread statuses, project categorization, and direct mailto response triggers.
-- **Trash & Soft Deletion**: Safe deletion workflow with one-click page restoration.
+### 🛠️ 2. In-House Headless CMS & Visual Builders
+- **GrapesJS Visual Page Builder**: Drag-and-drop canvas editor for crafting custom page layouts, typography, and styling.
+- **Dual Project Editing Workflow**: Structured project metadata editing (`ProjectsAdmin`) paired with a visual case-study module builder (`BehanceProjectBuilder`).
+- **Dynamic Block Portals**: React component injectors (`CmsDynamicBlockPortal`) that embed live features (carousels, testimonials, client tickers, contact forms, counters) inside CMS-authored blocks.
+- **Preview & Page Lifecycle**: Preview route (`/admin/preview/[id]`) with lifecycle banner controls (`DraftPreviewBanner`), publish/unpublish actions, and soft-delete trash restoration.
+- **Navigation, Theme & Custom Fonts**: Dynamic header/footer/theme management backed by atomic `db.batch` updates, Google Fonts support, and custom font uploads (`CustomFontModal` / `/api/cms/fonts`).
+- **Media Library**: Vercel Blob-backed asset manager for uploading, previewing, listing, and deleting high-resolution artwork and fonts.
+- **Inquiries Inbox**: Contact form dashboard (`MessagesAdmin`) with read/unread tracking, project categorization, and direct email replies.
 
 ### 🛡️ 3. Security & Engineering Rigor
-- **Zero CodeQL Vulnerabilities**: Hardened against DOM-based XSS (`js/xss-through-dom`) and ReDoS attacks (`js/polynomial-redos`) via deterministic parsers and allow-list sanitization (`isomorphic-dompurify`).
-- **Encrypted & Signed Sessions**: Admin authentication powered by HMAC-SHA256 session tokens (`jose`), PBKDF2 password hashing with cryptographically secure random salts, and optional Google OAuth 2.0 integration.
-- **Atomic Concurrency Controls**: Database interactions use SQL atomic increments, cooldown windows, and transactional batches (`db.batch`) to guarantee consistency under high concurrent load.
-- **Spam & Abuse Protection**: Contact submissions protected by IP rate-limiting and silent honeypot filtering.
+- **Hardened Against Common Web Vulnerabilities**: Protected against DOM XSS (`js/xss-through-dom`), polynomial ReDoS (`js/polynomial-redos`), and log injection (`js/log-injection`) using strict allow-list sanitization (`isomorphic-dompurify`), linear-time string helpers, and CodeQL scanning.
+- **Signed Sessions & Auth**: Admin authentication using HMAC-SHA256 session tokens (`jose`), salted PBKDF2 password hashing, session versioning for revocation, shared route auth guards (`lib/require-session.ts`), and optional Google OAuth 2.0 login.
+- **Atomic Concurrency Controls**: SQL atomic increments, cooldown windows, and `db.batch` updates keep interactions and settings consistent under concurrent requests (compatible with Neon's stateless HTTP driver).
+- **Spam & Abuse Protection**: Rate limiting and honeypot filtering on contact submissions.
+- **Vulnerability Reporting**: See [SECURITY.md](SECURITY.md) for reporting guidelines.
 
 ---
 
@@ -42,17 +43,17 @@ A high-performance artist portfolio, digital gallery, and in-house content manag
 
 | Layer | Technology | Purpose |
 |---|---|---|
-| **Framework** | [Next.js 16 (App Router)](https://nextjs.org/) | Server Components, API route handlers, and static optimizations |
+| **Framework** | [Next.js 16 (App Router)](https://nextjs.org/) | Server Components, dynamic rendering, and API route handlers |
 | **Language** | [TypeScript 5](https://www.typescriptlang.org/) | End-to-end static type safety |
-| **UI Library** | [React 19](https://react.dev/) | Client & Server components, Portals, and concurrent rendering |
-| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) | Modern CSS engine with Obsidian & Gold design system tokens |
-| **Database** | [Neon Serverless PostgreSQL](https://neon.tech/) | Cloud PostgreSQL with pooled and direct connection capabilities |
+| **UI Library** | [React 19](https://react.dev/) | Client & Server Components, Portals, and concurrent rendering |
+| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) | Utility-first styling with Obsidian & Gold design tokens |
+| **Database** | [Neon Serverless PostgreSQL](https://neon.tech/) | Serverless Postgres with pooled and direct connection URLs |
 | **ORM** | [Drizzle ORM](https://orm.drizzle.team/) | Type-safe SQL schema definitions, relations, and migrations |
-| **Visual Builder** | [GrapesJS](https://grapesjs.com/) | Client-side visual canvas editor for CMS pages |
-| **Media Storage** | [Vercel Blob](https://vercel.com/docs/storage/vercel-blob) | Scalable object storage for high-resolution artwork and custom fonts |
-| **Sanitization** | [DOMPurify (isomorphic)](https://github.com/kkomelin/isomorphic-dompurify) | Allow-list HTML & CSS sanitization to eliminate XSS |
-| **Email Delivery** | [Resend](https://resend.com/) | Transactional emails for contact inquiries and admin notifications |
-| **Validation** | [Zod 4](https://zod.dev/) | Runtime request body and schema validation |
+| **Visual Builder** | [GrapesJS](https://grapesjs.com/) | Visual canvas editor for CMS pages |
+| **Media Storage** | [Vercel Blob](https://vercel.com/docs/storage/vercel-blob) (`v3`) | Object storage for artwork and custom fonts |
+| **Sanitization** | [DOMPurify (isomorphic)](https://github.com/kkomelin/isomorphic-dompurify) | Allow-list HTML and CSS sanitization |
+| **Email Delivery** | [Resend](https://resend.com/) | Transactional inquiry and account recovery emails |
+| **Validation** | [Zod 4](https://zod.dev/) | Runtime request and schema validation |
 
 ---
 
@@ -60,38 +61,58 @@ A high-performance artist portfolio, digital gallery, and in-house content manag
 
 ```text
 souravmitra/
-├── app/                            # Next.js App Router (Routes & API endpoints)
-│   ├── (public portfolio)/         # Public visitor pages (Home, About, Book Covers, Fine Art, etc.)
-│   ├── admin/                      # CMS Admin dashboard & live preview routes
-│   │   └── preview/[id]/           # Isolated draft preview viewer with banner controls
-│   ├── api/                        # Backend REST API routes
-│   │   ├── auth/                   # Admin login, logout, password recovery, and Google OAuth
-│   │   ├── cms/                    # Pages CRUD, visual builder persistence, and settings
-│   │   ├── contact/                # Rate-limited contact inquiry submissions
-│   │   ├── interactions/           # Atomic likes, views, comments, and share endpoints
-│   │   └── media/                  # Vercel Blob asset upload, listing, and deletion
-│   ├── globals.css                 # Tailwind v4 theme configurations, base styles, and fonts
-│   └── layout.tsx                  # Root layout, dynamic head links, favicons, and analytics
+├── app/                            # Next.js App Router (pages & API routes)
+│   ├── about/                      # About page
+│   ├── admin/                      # CMS dashboard & preview routes
+│   │   └── preview/[id]/           # Page preview viewer with lifecycle banner
+│   ├── api/                        # Backend REST API route handlers
+│   │   ├── auth/                   # Login, logout, password recovery & Google OAuth
+│   │   ├── cms/                    # Pages CRUD, custom fonts & site settings
+│   │   ├── contact/                # Rate-limited contact inquiry submission
+│   │   ├── inquiries/              # Admin inquiry inbox management
+│   │   ├── media/                  # Vercel Blob upload, list & delete
+│   │   └── projects/               # Projects CRUD + [id]/(likes|views|comments)
+│   ├── book-covers/                # Book Covers gallery & project detail pages
+│   ├── contact/                    # Contact page
+│   ├── fine-art/                   # Fine Art gallery & project detail pages
+│   ├── illustration/               # Illustration gallery & project detail pages
+│   ├── p/[slug]/                   # Dynamic CMS pages
+│   ├── globals.css                 # Tailwind v4 theme tokens & base styles
+│   ├── layout.tsx                  # Root layout, metadata, favicons & fonts
+│   └── page.tsx                    # Home page
 ├── components/                     # Reusable React components
-│   ├── cms/                        # CMS-specific interfaces (GrapesEditor, MediaLibrary, NavAdmin)
-│   ├── Header.tsx                  # Global responsive header with dynamic nav and custom fonts
-│   ├── Footer.tsx                  # Global site footer with sanitized social channels
-│   └── ...                         # Carousels, Client tickers, Testimonials, Interactive blocks
+│   ├── cms/                        # GrapesEditor, BehanceProjectBuilder, ProjectsAdmin,
+│   │                               # MediaLibrary, NavigationAdmin, MessagesAdmin,
+│   │                               # CustomFontModal, DraftPreviewBanner, etc.
+│   ├── Header.tsx                  # Global responsive header with dynamic navigation
+│   └── Footer.tsx                  # Global site footer with social links
 ├── db/                             # Database layer
-│   ├── index.ts                    # Neon client initialization (HTTP serverless & pool drivers)
-│   ├── schema.ts                   # Drizzle ORM schema definitions (Pages, Projects, Users, etc.)
-│   └── migrations/                 # Drizzle SQL migration files
-├── lib/                            # Shared utilities and server helpers
-│   ├── auth.ts                     # Password hashing (PBKDF2) & session management
-│   ├── dynamic-blocks.ts           # Block extraction and parsing engine
-│   ├── navigation.ts               # Navigation schemas, safety checks, and normalizers
-│   ├── rate-limit.ts               # In-memory and IP-based rate limiting
-│   └── sanitize.ts                 # DOMPurify HTML sanitizers and ReDoS-safe color validators
-├── scripts/                        # Automation, seeding, and verification suites
-│   ├── seed-all-pages.ts           # Seeds default artist pages and layouts
-│   ├── seed-projects.ts            # Seeds initial portfolio artwork and metadata
-│   └── test-interactions-e2e.ts    # Comprehensive E2E HTTP concurrency test suite
-└── public/                         # Static assets (fonts, icons, fallback images)
+│   ├── index.ts                    # Neon HTTP client initialization
+│   ├── schema.ts                   # Drizzle ORM schema definitions
+│   └── migrations/                 # Drizzle SQL migrations & snapshots
+├── lib/                            # Shared helpers & server utilities
+│   ├── auth.ts                     # PBKDF2 hashing & signed session tokens
+│   ├── behance-modules.ts          # Project case-study module helpers
+│   ├── dynamic-blocks.ts           # Dynamic block parsing & extraction
+│   ├── google-auth.ts              # Google OAuth helpers
+│   ├── navigation.ts               # Navigation schemas, sanitization & normalizers
+│   ├── projects.ts                 # Project slug & serialization helpers
+│   ├── rate-limit.ts               # Request rate limiting
+│   ├── require-session.ts          # Shared admin session guard
+│   ├── sanitize.ts                 # DOMPurify HTML/CSS & log/slug sanitizers
+│   ├── schemas.ts                  # Shared Zod validation schemas
+│   └── visitor-session.ts          # Signed anonymous visitor cookies
+├── scripts/                        # Admin, seeding & verification scripts
+│   ├── blob-list.ts                # Lists objects in Vercel Blob storage
+│   ├── create-admin.ts             # Creates an admin account in Postgres
+│   ├── seed-all-pages.ts           # Seeds default CMS pages
+│   ├── seed-projects.ts            # Seeds initial portfolio projects
+│   ├── test-interactions-e2e.ts    # HTTP route & concurrency integration suite
+│   └── test-sanitization.ts        # XSS, CSS, log-injection & ReDoS security tests
+├── .github/workflows/              # CI, CodeQL, integration & gated prod migration
+├── public/                         # Static assets (icons, fallback images, fonts)
+├── LICENSE                         # MIT License (source code)
+└── SECURITY.md                     # Security policy & reporting instructions
 ```
 
 ---
@@ -100,9 +121,9 @@ souravmitra/
 
 ### Prerequisites
 
-- **Node.js**: `v22.23.2` or later
-- **Package Manager**: `npm` (or `pnpm` / `yarn`)
-- **Neon Database**: A Neon PostgreSQL database instance
+- **Node.js**: `>=22.23.2`
+- **Package Manager**: `npm`
+- **Neon Database**: A dedicated **dev/test branch** for local development (avoid pointing local `.env` at production)
 
 ### 1. Clone & Install
 
@@ -114,33 +135,31 @@ npm install
 
 ### 2. Configure Environment Variables
 
-Create a `.env` file in the root directory by copying `.env.example`:
+Copy `.env.example` to `.env` and fill in your values:
 
 ```bash
 cp .env.example .env
 ```
 
-Fill in the required configuration values:
-
 ```env
-# Database connection (from Neon Console)
+# Database connection (use a Neon dev branch for local development)
 DATABASE_URL=postgresql://user:password@ep-sample.region.neon.tech/neondb?sslmode=require
 
-# Authentication secret (Generate with: openssl rand -base64 48)
+# Session signing secret (generate with: openssl rand -base64 48)
 AUTH_SECRET=your-32-plus-char-cryptographic-secret
 
-# Initial Admin Bootstrap Account (Created automatically on first login if DB is empty)
-ADMIN_USERNAME=souravadmin
+# Initial admin bootstrap account (used on first login if users table is empty)
+ADMIN_USERNAME=your-admin-username
 ADMIN_PASSWORD=your-secure-password
-ADMIN_EMAIL=souravmitra045@gmail.com
+ADMIN_EMAIL=admin@example.com
 
-# Media Storage (from Vercel Dashboard)
+# Media storage (Vercel Blob)
 BLOB_READ_WRITE_TOKEN=vercel_blob_rw_...
 
-# Optional: Email Service (Resend)
+# Optional: Email delivery (Resend — falls back to console logging when unset)
 RESEND_API_KEY=re_...
 RESEND_FROM_EMAIL="Sourav Mitra Portfolio <notifications@yourdomain.com>"
-OWNER_EMAIL=souravmitra045@gmail.com
+OWNER_EMAIL=admin@example.com
 
 # Optional: Google OAuth
 GOOGLE_CLIENT_ID=
@@ -150,18 +169,28 @@ GOOGLE_REDIRECT_URI=http://localhost:3000/api/auth/google/callback
 
 ### 3. Initialize the Database
 
-Push schema definitions or run migrations against your database:
-
 ```bash
-# Push schema directly (development)
-npm run db:push
-
-# Or run migrations:
+# Run checked-in SQL migrations (use Neon's direct/non-pooled URL for DDL)
 npm run db:migrate
 
-# Seed standard artist pages and initial portfolio projects:
+# Or push schema directly during local prototyping
+npm run db:push
+
+# Optional: generate a new migration after editing db/schema.ts
+npm run db:generate
+
+# Optional: inspect database tables locally
+npm run db:studio
+
+# Seed default pages and initial portfolio projects
 npm run db:seed-pages
 npm run db:seed-projects
+```
+
+To create an admin user manually via CLI:
+
+```bash
+npx tsx scripts/create-admin.ts
 ```
 
 ### 4. Run the Development Server
@@ -170,44 +199,73 @@ npm run db:seed-projects
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser. The administrative dashboard is accessible at [http://localhost:3000/admin](http://localhost:3000/admin).
+Visit [http://localhost:3000](http://localhost:3000) for the portfolio and [http://localhost:3000/admin](http://localhost:3000/admin) for the CMS dashboard.
+
+---
+
+## 📜 Available npm Scripts
+
+| Script | Description |
+|---|---|
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Create an optimized production build |
+| `npm run start` | Start the production server |
+| `npm run typecheck` | Run `next typegen && tsc --noEmit` |
+| `npm run lint` | Run ESLint across the repository |
+| `npm run db:generate` | Generate Drizzle SQL migrations from `db/schema.ts` |
+| `npm run db:migrate` | Apply pending migrations from `db/migrations` |
+| `npm run db:push` | Push schema directly (dev only) |
+| `npm run db:studio` | Launch Drizzle Studio |
+| `npm run db:seed-pages` | Seed default CMS pages |
+| `npm run db:seed-projects` | Seed initial portfolio projects |
+| `npm run blob:list` | List assets stored in Vercel Blob |
 
 ---
 
 ## 🧪 Testing & Quality Assurance
 
-The repository includes a suite of verification scripts to ensure zero runtime regressions, type safety, and atomic database integrity:
+Run the local checks before opening a PR:
 
 ```bash
-# 1. Typecheck the entire codebase
-npx tsc --noEmit
+# 1. Type generation & TypeScript check
+npm run typecheck
 
-# 2. Run ESLint checks
+# 2. ESLint
 npm run lint
 
-# 3. Run comprehensive HTTP route, concurrency, and security E2E test suite
+# 3. Security sanitization & ReDoS regression tests
+npx tsx scripts/test-sanitization.ts
+
+# 4. Production build
+npm run build
+```
+
+For live database integration and concurrency checks (run against a **dedicated test database**, never production):
+
+```bash
 npx tsx scripts/test-interactions-e2e.ts
 ```
 
-The E2E test suite runs live assertions against:
-- **Visitor Identity & Cookie Security**: Signed HMAC cookie issuance and tamper rejection.
-- **Concurrency & Atomicity**: Multi-threaded simulated concurrent like/view requests to prevent race conditions.
-- **CMS Navigation Atomicity**: `db.batch` transactional execution compatibility with the Neon HTTP driver.
-- **Route Authorization**: Strict 401 verification across all administrative endpoints.
+`test-interactions-e2e.ts` verifies:
+- **Visitor Identity & Cookie Security**: Signed cookie issuance and tamper rejection.
+- **Concurrency & Atomicity**: Concurrent like/view requests and cooldown enforcement.
+- **Draft Visibility & Server Trust**: Hiding draft projects and ignoring client-supplied counts.
+- **Admin Authorization**: Strict 401 checks and `db.batch` settings/navigation saves.
 
 ---
 
 ## 🚢 Continuous Integration & Deployment
 
-The repository uses GitHub Actions for continuous quality and deployment gates:
-- **`ci.yml`**: Triggers on pull requests and pushes to `main`. Executes ESLint, TypeScript verification, unit checks, and production builds.
-- **`integration.yml`**: Runs the live database interaction and concurrency test suite against a dedicated test database.
-- **`codeql.yml`**: Scans the codebase using CodeQL's `security-extended` query suite to continuously prevent regressions in DOM XSS, ReDoS, and URL redirections.
-- **`migrate-prod.yml`**: Gated production database migration workflow that verifies target commits have passed all CI and E2E suites before executing DDL migrations.
+GitHub Actions workflows under `.github/workflows/`:
+- **`ci.yml`**: Runs on pushes and pull requests to `main`. Checks for forbidden stray files, runs `tsc --noEmit`, ESLint, `scripts/test-sanitization.ts`, an advisory Drizzle schema-vs-migration sync check, and `npm run build`.
+- **`integration.yml`**: Runs `npm run db:migrate` and `scripts/test-interactions-e2e.ts` against the dedicated `TEST_DATABASE_URL` secret (skipped when the secret is unavailable, such as on fork or Dependabot PRs).
+- **`codeql.yml`**: Runs CodeQL static security analysis (`javascript-typescript`).
+- **`migrate-prod.yml`**: Manual-only (`workflow_dispatch`) production migration workflow requiring confirmation (`APPLY`), passing CI and integration tests on the target commit SHA, and a direct/non-pooled Neon connection string (take a Neon restore point before running DDL that modifies or removes data).
 
 ---
 
 ## 📄 License & Credits
 
+- **Source Code**: Licensed under the [MIT License](LICENSE).
 - **Artwork & Content**: &copy; Sourav Mitra. All rights reserved.
 - **Platform Architecture & Development**: Built and maintained by [Tanmoy Howlader](https://github.com/Tanmoy-141).
